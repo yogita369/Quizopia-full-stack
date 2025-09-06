@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QUIZOPIA - homepage</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
+    <link rel="stylesheet" href="english.css"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<link href="https://fonts.googleapis.com/css2?family=Playwrite+GB+S:ital,wght@0,100..400;1,100..400&display=swap" rel="stylesheet">
+</head>
+<body>
+    <style>
+         /* nav */
+ /* Tablet responsiveness */
+@media (max-width: 1024px) {
+  .nav {
+    gap: 20px;
+  }
+  .nav-item img {
+    width: 40px;
+  }
+  .nav-item p {
+    font-size: 14px;
+  }
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .nav {
+    flex-direction: column;
+    gap: 15px;
+    align-items: flex-start;
+  }
+  .nav-item {
+    flex-direction: row;
+    gap: 10px;
+  }
+  .nav-item img {
+    width: 30px;
+  }
+  .nav-item p {
+    font-size: 14px;
+    margin: 0;
+  }
+  .logo {
+    height: 60px;
+    width: 60px;
+  }
+  .logo img {
+    height: 60px;
+    width: 60px;
+  }
+}
+    </style>
+    <div id="nav">
+    <nav id="nav" class="navbar navbar-expand-lg navbar-light">
+  <div class="container-fluid">
+  
+    <a class="navbar-brand logo" href="#">
+      <img src="assets/Quizopia2.png" />
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown"
+      aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-center" id="navbarNavDropdown">
+      <ul class="nav">
+        <li class="nav-item">
+          <a class="nav-link active" href="index.html"><img src="assets/navbar/home-svgrepo-com.svg" /></a>
+          <p>Home</p>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" href="log.html"><img src="assets/navbar/login-svgrepo-com.svg" /></a>
+          <p>Log-in</p>
+        </li>
+        <li class="nav-item rank-glow">
+          <a class="nav-link active" href="#"><img src="assets/navbar/podium-3-winners-svgrepo-com.svg" /></a>
+          <p>Top Ranker</p>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" href="games/games.html"><img src="assets/navbar/joystick-controller-play-games-svgrepo-com.svg" /></a>
+          <p>Games</p>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" href="about.html"><img src="assets/navbar/about-svgrepo-com (1).svg" /></a>
+          <p>About us</p>
+        </li>
+
+        <li class="nav-item dropdown" >
+    <a class="nav-link dropdown-toggle" href="#" id="attendanceDropdown" role="button"
+        data-bs-toggle="dropdown" aria-expanded="false">
+      <img src="assets/navbar/fire-svgrepo-com.svg" />
+      <p>Streak: <span id="streakValue">0</span></p>
+    </a>
+    <div class="dropdown-menu p-3" aria-labelledby="attendanceDropdown" style="min-width: 300px;">
+      <div id="calendar"></div>
+      <hr>
+      <div>
+        <strong>Last Attendance:</strong> <span id="lastMarked">None</span><br>
+       
+      </div>
+    </div>
+  </li>
+
+      </ul>
+    </div>
+  </div>
+</nav>
+</nav>
+</div>
+
+<div id="fakenav"></div>
+<div id="page1">
+    <div id="head">
+            <img  class="english" src="assets/English (1).png"/>
+        <div id="dashboard">
+            <img src="assets/growth.jpg"/>
+            <p>Dashboard</p>
+        </div>
+        
+    </div>
+</div>
+<div id="page2">
+    <div id="head">
+      <img class="svg" src="assets/english.svg" />
+      <p>Chapter wise</p>
+    </div>
+    <div id="chapter-wise" class="card-row"></div>
+
+
+    <div id="head">
+      <img class="svg" src="assets/english.svg" />
+      <p>Topic wise</p>
+    </div>
+    <div id="topic-wise" class="card-row"></div>
+  
+
+    <div id="head">
+      <img class="svg" src="assets/english.svg" />
+      <p>Recently used</p>
+    </div>
+    <div id="recently-use" class="card-row"></div>
+</div>
+
+
+
+<script>
+   const calendarDiv = document.getElementById('calendar');
+  const lastMarkedSpan = document.getElementById('lastMarked');
+  const streakCountSpan = document.getElementById('streakCount');
+  const streakValueSpan = document.getElementById('streakValue');
+
+  const today = new Date();
+  const year = today.getFullYear();
+  const month = today.getMonth();
+
+  let attendance = JSON.parse(localStorage.getItem('attendance') || '{}');
+
+  function formatDate(date) {
+    const y = date.getFullYear();
+    const m = String(date.getMonth() + 1).padStart(2, '0');
+    const d = String(date.getDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+  }
+
+  function generateCalendar() {
+    calendarDiv.innerHTML = '';
+
+    const days = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+    days.forEach(d => {
+      const cell = document.createElement('div');
+      cell.className = 'header';
+      cell.innerText = d;
+      calendarDiv.appendChild(cell);
+    });
+
+    const firstDay = new Date(year, month, 1).getDay();
+    const totalDays = new Date(year, month + 1, 0).getDate();
+
+    for (let i = 0; i < firstDay; i++) {
+      const empty = document.createElement('div');
+      empty.className = 'empty';
+      calendarDiv.appendChild(empty);
+    }
+
+    for (let day = 1; day <= totalDays; day++) {
+      const dateObj = new Date(year, month, day);
+      const dateKey = formatDate(dateObj);
+
+      const cell = document.createElement('div');
+      cell.innerText = day;
+
+      if (attendance[dateKey]) {
+        cell.classList.add('marked');
+      }
+
+      cell.addEventListener('click', () => {
+        if (attendance[dateKey]) {
+          delete attendance[dateKey];
+        } else {
+          attendance[dateKey] = true;
+        }
+        localStorage.setItem('attendance', JSON.stringify(attendance));
+        generateCalendar();
+        updateStats();
+      });
+
+      calendarDiv.appendChild(cell);
+    }
+  }
+
+  function updateStats() {
+    const dates = Object.keys(attendance).sort();
+
+    if (dates.length > 0) {
+      lastMarkedSpan.innerText = dates[dates.length - 1];
+    } else {
+      lastMarkedSpan.innerText = 'None';
+    }
+
+    let streak = 0;
+    let dayCheck = new Date();
+
+    while (true) {
+      const key = formatDate(dayCheck);
+      if (attendance[key]) {
+        streak++;
+        dayCheck.setDate(dayCheck.getDate() - 1);
+      } else {
+        break;
+      }
+    }
+
+    streakCountSpan.innerText = streak;
+    streakValueSpan.innerText = streak;
+  }
+
+  generateCalendar();
+  updateStats();
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const chapterContainer = document.getElementById("chapter-wise");
+  const topicContainer = document.getElementById("topic-wise");
+  const recentContainer = document.getElementById("recently-use");
+
+  const urlParams = new URLSearchParams(window.location.search);
+  const classParam = urlParams.get("class_id") || 5;
+  const subjectId = urlParams.get("subject_id");
+  const subjectPages = {
+    1: "maths",
+    2: "english",
+    3: "science",
+    4: "history",
+    5: "aptitude",
+    6: "gk"
+  };
+  const subject = subjectPages[subjectId] || "english";
+
+  function getImageForTitle(name, subject) {
+    const safeTitle = name.trim().toLowerCase().replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, '-');
+    return `assets/${subject}/${safeTitle}.jpg`;
+  }
+
+  function createCard(name, id, type) {
+    const card = document.createElement("div");
+    card.classList.add("card");
+
+    const img = document.createElement("img");
+    img.src = getImageForTitle(name, subject);
+    card.appendChild(img);
+
+    const h3 = document.createElement("h3");
+    h3.textContent = name;
+    card.appendChild(h3);
+
+    card.addEventListener("click", () => {
+      const urlParams = new URLSearchParams();
+      urlParams.set("class_id", classParam);
+      urlParams.set("subject_id", subjectId);
+      if (type === "chapter") {
+        localStorage.setItem("selectedChapterId", id); 
+        urlParams.set("chapter_id", id);
+        urlParams.set("title", name);
+        window.location.href = `quiz.html?${urlParams.toString()}`;
+      } else if (type === "topic") {
+        urlParams.set("topic_id", id);
+        urlParams.set("title", name);
+        window.location.href = `quiz.html?${urlParams.toString()}`;
+      }
+    });
+    return card;
+  }
+
+  function fetchChapters() {
+    fetch(`api/get_chapters.php?class_id=${classParam}&subject_id=${subjectId}`)
+      .then(res => res.json())
+      .then(data => {
+        if (Array.isArray(data) && data.length) {
+          data.forEach(chapter => {
+            const card = createCard(chapter.name, chapter.id, "chapter");
+            chapterContainer.appendChild(card);
+          });
+        } else {
+          console.log("No chapters found.");
+        }
+      })
+      .catch(err => console.error("Error fetching chapters:", err));
+  }
+  function fetchTopics() {
+
+
+    fetch(`api/get_topics.php?class_id=${classParam}&subject_id=${subjectId}`)
+      .then(res => res.json())
+      .then(data => {
+        if (Array.isArray(data) && data.length) {
+          data.forEach(topic => {
+            const card = createCard(topic.name, topic.id, "topic");
+            topicContainer.appendChild(card);
+          });
+        } else {
+          console.log("No topics found for this chapter.");
+        }
+      })
+      .catch(err => console.error("Error fetching topics:", err));
+  }
+
+
+  fetchChapters();
+  fetchTopics();
+  
+});
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                

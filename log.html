@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QUIZOPIA - homepage</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
+    <link rel="stylesheet" href="log.css"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<link href="https://fonts.googleapis.com/css2?family=Playwrite+GB+S:ital,wght@0,100..400;1,100..400&display=swap" rel="stylesheet">
+</head>
+<body>
+ <style>
+
+@media (max-width: 1024px) {
+  .nav {
+    gap: 20px;
+  }
+  .nav-item img {
+    width: 40px;
+  }
+  .nav-item p {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 768px) {
+  .nav {
+    flex-direction: column;
+    gap: 15px;
+    align-items: flex-start;
+  }
+  .nav-item {
+    flex-direction: row;
+    gap: 10px;
+  }
+  .nav-item img {
+    width: 30px;
+  }
+  .nav-item p {
+    font-size: 14px;
+    margin: 0;
+  }
+  .logo {
+    height: 60px;
+    width: 60px;
+  }
+  .logo img {
+    height: 60px;
+    width: 60px;
+  }
+}
+.logo{
+  height:100px;
+    width: 100px;
+    img{
+    height:100px;
+    width: 100px;
+
+    }
+}
+  /* page1 --> */
+  @media (min-width: 1024px) {
+  #page1 {
+    min-height: 600px;
+  }
+}
+
+@media (max-width: 768px) {
+  #page1 {
+    min-height: 400px;
+  }
+}
+
+@media (max-width: 576px) {
+  #page1 {
+    min-height: 300px;
+  }
+}
+@media (min-width: 1024px) {
+  .carousel-img {
+    max-height: 600px;
+  }
+}
+
+@media (max-width: 768px) {
+  .carousel-img {
+    max-height: 400px;
+  }
+}
+
+@media (max-width: 576px) {
+  .carousel-img {
+    max-height: 280px;
+  }
+}
+   /* box */
+    @media (max-width: 768px) {
+  .box1 {
+    width: 150px;
+    height: 260px;
+  }
+
+  .box1 img {
+    height: 160px;
+  }
+
+  .box1 p {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 576px) {
+  #box {
+    flex-direction: column;
+    align-items: center;
+    padding: 10px 10px;
+
+  }
+
+  .box1 {
+      width: 150px;
+    height: 260px;
+  }
+
+  .box1 img {
+    height: 160px;
+  }
+
+  .box1 p {
+    font-size: 15px;
+  }
+}
+
+ /* search bar */
+/*------------------------- search bar a and subjects----------------*/
+@media (max-width: 1024px) {
+  .subject {
+    flex: 0 0 28%; 
+  }
+
+  .icon-circle {
+    width: 90px;
+    height: 90px;
+  }
+
+  .icon-circle img {
+    width: 45px;
+    height: 45px;
+  }
+
+  .subject p {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .subject {
+    flex: 0 0 28%; /* 3 per row */
+  }
+
+  .icon-circle {
+    width: 90px;
+    height: 90px;
+  }
+
+  .icon-circle img {
+    width: 45px;
+    height: 45px;
+  }
+
+  .subject p {
+    font-size: 14px;
+  }
+}
+
+/* Mobile view (<=768px) */
+@media (max-width: 577px) {
+  .subject {
+    flex: 0 0 28%; /* 3 per row still */
+  }
+
+  .subjects-container {
+    gap: 20px;
+  }
+
+  .icon-circle {
+    width: 75px;
+    height: 75px;
+  }
+
+  .icon-circle img {
+    width: 35px;
+    height: 35px;
+  }
+
+  .subject p {
+    font-size: 13px;
+  }
+}
+@media (max-width: 577px) {
+  .subject {
+    flex: 0 0 28%; /
+  }
+
+  .subjects-container {
+    gap: 20px;
+  }
+
+  .icon-circle {
+    width: 75px;
+    height: 75px;
+  }
+
+  .icon-circle img {
+    width: 35px;
+    height: 35px;
+  }
+
+  .subject p {
+    font-size: 13px;
+  }
+}
+ 
+
+  </style>
+
+  <div id="nav">
+    <nav id="nav" class="navbar navbar-expand-lg navbar-light">
+  <div class="container-fluid">
+    <!-- Logo on the left -->
+    <a class="navbar-brand logo" href="#">
+      <img src="assets/Quizopia2.png" />
+    </a>
+
+    <!-- Hamburger on the right -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown"
+      aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Collapsible nav items -->
+    <div class="collapse navbar-collapse justify-content-center" id="navbarNavDropdown">
+      <ul class="nav">
+        <li class="nav-item">
+          <a class="nav-link active" href="index.html"><img src="assets/navbar/home-svgrepo-com.svg" /></a>
+          <p>Home</p>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" href="log.html"><img src="assets/navbar/login-svgrepo-com.svg" /></a>
+          <p>Log-in</p>
+        </li>
+        <li class="nav-item rank-glow">
+          <a class="nav-link active" href="#"><img src="assets/navbar/podium-3-winners-svgrepo-com.svg" /></a>
+          <p>Top Ranker</p>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" href="games/games.html"><img src="assets/navbar/joystick-controller-play-games-svgrepo-com.svg" /></a>
+          <p>Games</p>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" href="about.html"><img src="assets/navbar/about-svgrepo-com (1).svg" /></a>
+          <p>About us</p>
+        </li>
+
+        <!-- Streak Dropdown -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="attendanceDropdown" role="button"
+            data-bs-toggle="dropdown" aria-expanded="false">
+            <img src="assets/navbar/fire-svgrepo-com.svg" />
+            <p>Streak</p>
+          </a>
+          <div class="dropdown-menu p-3" aria-labelledby="attendanceDropdown" style="min-width: 300px;">
+            <div id="calendar" style="width: 100%;"></div>
+            <hr>
+            <div>
+              <strong>Last Attendance:</strong> <span id="lastMarked">None</span><br>
+              
+            </div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+</nav>
+
+    </div>
+    <div id="fakenav"></div>
+
+
+  <div id="login_page">
+  <div class="container">
+    <div class="login-box">
+      <h2 id="form-title">Login</h2>
+
+      <!-- Login Form -->
+      <div id="login-form">
+        <input type="text" id="login-username" placeholder="Unique Cool Username" /><br />
+        <input type="password"id="login-password" placeholder="Password" /><br />
+        <button onclick="loginUser()" class="btn">Log In</button>
+        <button class="btn secondary" onclick="showSignUp()">Sign Up</button>
+      </div>
+
+      <!-- Sign Up Form -->
+      <div id="signup-form" style="display:none;">
+        <input type="text" id="signup-name" placeholder="Full Name" /><br />
+        <input type="email" id="signup-email" placeholder="Email ID" /><br />
+        <input type="text" id="signup-username" placeholder="Unique Cool Username" /><br />
+        <input type="password" id="signup-password" placeholder="Password" /><br />
+        <button  onclick="signupUser()" class="btn">Sign Up</button>
+        <button class="btn secondary" onclick="showLogin()">Back to Login</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function loginUser() {
+    const username = document.getElementById('login-username').value;
+    const password = document.getElementById('login-password').value;
+
+    if (!username || !password) {
+        alert("Please enter both username and password.");
+        return;
+    }
+
+    fetch('api/login.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password })
+    })
+    .then(res => res.json())
+    .then(data => {
+        console.log(data); // Debug log
+        if (data.status === 'success') {
+            alert("Login successful!");
+            // Clear input fields
+            document.getElementById('login-username').value = "";
+            document.getElementById('login-password').value = "";
+            window.location.href = "index.html"; 
+        } else {
+            alert(data.message);
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert("Something went wrong. Please try again.");
+    });
+}
+
+function signupUser() {
+    const name = document.getElementById('signup-name').value;
+    const email = document.getElementById('signup-email').value;
+    const username = document.getElementById('signup-username').value;
+    const password = document.getElementById('signup-password').value;
+
+    if (!name || !email || !username || !password) {
+        alert("Please fill all fields.");
+        return;
+    }
+
+    fetch('api/signup.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, username, password })
+    })
+    .then(res => res.json())
+    .then(data => {
+        console.log(data); 
+        if (data.status === 'success') {
+            alert("Signup successful! You can now log in.");
+            document.getElementById('signup-name').value = "";
+            document.getElementById('signup-email').value = "";
+            document.getElementById('signup-username').value = "";
+            document.getElementById('signup-password').value = "";
+            showLogin(); 
+        } else {
+            alert(data.message);
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert("Something went wrong. Please try again.");
+    });
+}
+
+
+
+function showSignUp() {
+    document.getElementById("login-form").style.display = "none";
+    document.getElementById("signup-form").style.display = "block";
+    document.getElementById("form-title").innerText = "Sign Up";
+}
+
+function showLogin() {
+    document.getElementById("signup-form").style.display = "none";
+    document.getElementById("login-form").style.display = "block";
+    document.getElementById("form-title").innerText = "Login";
+}
+
+  </script>
+
+    <footer></footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  const calendarDiv = document.getElementById('calendar');
+const lastMarkedSpan = document.getElementById('lastMarked');
+const streakCountSpan = document.getElementById('streakCount');
+
+const today = new Date();
+const yyyy = today.getFullYear();
+const mm = today.getMonth(); // 0-indexed
+const dd = today.getDate();
+
+let attendance = JSON.parse(localStorage.getItem('attendance') || '{}');
+
+function formatDate(date) {
+  const year = date.getUTCFullYear();
+  const month = String(date.getUTCMonth() + 1).padStart(2, '0');
+  const day = String(date.getUTCDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+function generateCalendar() {
+  calendarDiv.innerHTML = '';
+
+  const startOfMonth = new Date(yyyy, mm, 1);
+  const endOfMonth = new Date(yyyy, mm + 1, 0);
+  const startDay = startOfMonth.getDay(); // 0 = Sunday
+  const totalDays = endOfMonth.getDate();
+
+  const weekdays = ['S','M','T','W','T','F','S'];
+  weekdays.forEach(day => {
+    const d = document.createElement('div');
+    d.innerHTML = `<strong>${day}</strong>`;
+    d.className = "text-center text-secondary";
+    calendarDiv.appendChild(d);
+  });
+
+  for (let i = 0; i < startDay; i++) {
+    const empty = document.createElement('div');
+    calendarDiv.appendChild(empty);
+  }
+
+  for (let i = 1; i <= totalDays; i++) {
+    const dateObj = new Date(yyyy, mm, i);
+    const key = formatDate(dateObj);
+
+    const day = document.createElement('div');
+    day.className = 'text-center p-1 border rounded';
+    day.style.cursor = 'pointer';
+    day.innerText = i;
+
+    if (i === dd) {
+      day.classList.add('today');
+    }
+    if (attendance[key]) {
+      day.classList.add('bg-success', 'text-white');
+    }
+
+    day.addEventListener('click', () => {
+      if (attendance[key]) {
+        delete attendance[key];
+      } else {
+        attendance[key] = true;
+      }
+      localStorage.setItem('attendance', JSON.stringify(attendance));
+      generateCalendar();
+    });
+
+    calendarDiv.appendChild(day);
+  }
+
+  updateStats();
+}
+
+function updateStats() {
+  const dates = Object.keys(attendance).sort();
+
+  if (dates.length > 0) {
+    lastMarkedSpan.innerText = dates[dates.length - 1];
+  } else {
+    lastMarkedSpan.innerText = 'None';
+  }
+
+  let streak = 0;
+  let dayCheck = new Date();
+
+  while (true) {
+    const key = formatDate(dayCheck);
+    
+    if (attendance[key]) {
+      streak++;
+      dayCheck.setDate(dayCheck.getDate() - 1);
+    } else {
+      break;
+    }
+  }
+
+  streakCountSpan.innerText = streak;
+  // console.log('Current streak:', streak);
+}
+
+generateCalendar();
+
+</script>
+
+</body>
+</html>

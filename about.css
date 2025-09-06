@@ -1,0 +1,284 @@
+*{
+    margin:0;
+    padding:0;
+}
+body,html{
+    width:100vw;
+    height:100vh;
+    /* background-color: azure; */
+}
+#nav{
+    width:100vw;
+    height: 15vh;
+    position: fixed;
+    justify-content: center;
+    z-index: 999;
+     flex-wrap: wrap;
+     top:0;
+    background-color: azure
+}
+#fakenav{
+    width:100vw;
+    height: 19vh;
+}
+.nav{
+    display: flex;
+    flex-wrap: wrap;
+    background-color: azure;
+    justify-content: center;
+    gap: 80px;
+}
+.navbar-collapse {
+  background-color: azure;
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.nav-item{
+    width:130px;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    p{
+        font-size:20px;
+    }
+    img{
+        width: 35px;
+    }
+}
+@keyframes glowEffect {
+  0% {
+    box-shadow: 0 0 0px transparent;
+   
+  }
+  50% {
+    box-shadow: 0 0 20px 8px rgba(255, 255, 0, 0.7);
+    background-color: #fff86a;
+  }
+  100% {
+    box-shadow: 0 0 0px transparent;
+   
+  }
+}
+
+.rank-glow {
+  animation: glowEffect 6s ease-in-out infinite;
+  animation-delay: 30s;
+}
+
+.logo{
+  height:100px;
+    width: 100px;
+    img{
+    height:100px;
+    width: 100px;
+
+    }
+}
+
+/*------------------------------ calender--------------- */
+
+.dropdown-item {
+  text-decoration: none;
+  color: inherit; 
+}
+
+.streak {
+  text-decoration: none;
+  color: inherit;
+}
+a {
+  text-decoration: none;
+}
+
+.dropdown-item {
+  text-decoration: none;
+  color: inherit; 
+}
+
+.streak {
+  text-decoration: none;
+  color: inherit;
+}
+#calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  font-size: 14px;
+  padding: 5px;
+}
+
+#calendar div {
+  aspect-ratio: 1/1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #dee2e6;
+  border-radius: 6px;
+  transition: 0.2s ease;
+}
+
+#calendar div:hover {
+  background-color: #f1f1f1;
+  cursor: pointer;
+}
+
+#calendar .text-secondary {
+  background-color: transparent !important;
+  border: none !important;
+  font-weight: bold;
+  color: #6c757d;
+  cursor: default;
+}
+
+#calendar .bg-success {
+  background-color: #28a745 !important;
+  color: white;
+}
+#calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  font-size: 14px;
+  padding: 5px;
+}
+
+#calendar div {
+  aspect-ratio: 1/1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #dee2e6;
+  border-radius: 6px;
+  transition: 0.2s ease;
+}
+
+#calendar div:hover {
+  background-color: #f1f1f1;
+  cursor: pointer;
+}
+
+#calendar .text-secondary {
+  background-color: transparent !important;
+  border: none !important;
+  font-weight: bold;
+  color: #6c757d;
+  cursor: default;
+}
+
+#calendar .bg-success {
+  color: white;
+}
+
+#img {
+  width: 100vw;
+  height: 200vh;
+  
+}
+
+.IMG1, .IMG2 {
+  width: 100vw;
+  height: 100vh;
+  background-repeat: no-repeat;
+  display: flex;
+  justify-content: center;
+  position: relative;
+  background-size: 99%;
+}
+
+.IMG1 {
+  background-image: url("assets/KAYC.png");
+  align-items: flex-end; 
+}
+
+.IMG2 {
+  background-image: url("assets/KAYC2.png");
+  align-items: flex-start; 
+}
+
+#girl1, #girl2 {
+  width: 600px;
+  background-color: rgb(207, 233, 224);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  border-radius: 10px 10px 0px 0px;
+}
+
+#girl2 {
+  background-color: rgb(207, 233, 224);
+  border-radius: 0px 0px 10px 10px;
+}
+
+#girl1 img, #girl2 img {
+  height: 250px;
+  width: 250px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+#girl1 h1, #girl2 h1, #girl2 h2, #girl2 h3 {
+  margin: 10px 0;
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+  color: #333;
+}
+
+#girl1 h1 {
+  font-size: 28px;
+  font-weight: 600;
+}
+
+#girl2 h1 {
+  font-size: 26px;
+  font-weight: 600;
+}
+
+#girl2 h2 {
+  font-size: 20px;
+  font-weight: 500;
+}
+
+#girl2 h3 {
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.social-icons {
+  margin-top: 15px;
+  display: flex;
+  gap: 20px;
+}
+
+.social-icons i{
+  font-size: 30px;
+  color: rgb(17, 50, 22) ;
+}
+
+
+.social-icons img:hover {
+  transform: scale(1.15);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  #girl1, #girl2 {
+    width: 90%;
+    padding: 15px;
+  }
+
+  #girl1 img, #girl2 img {
+    height: 200px;
+    width: 200px;
+  }
+
+  .social-icons {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}

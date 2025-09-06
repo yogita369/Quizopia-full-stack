@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Emoji Puzzle Game</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f0f0f0;
+    display: flex;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+  }
+  #game-box {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    width: 350px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    text-align: center;
+  }
+  #emoji-clue {
+    font-size: 70px;
+    margin-bottom: 20px;
+  }
+  #input-answer {
+    font-size: 18px;
+    padding: 10px;
+    width: 80%;
+    border-radius: 8px;
+    border: 2px solid #ccc;
+    margin-bottom: 20px;
+  }
+  button {
+    padding: 10px 16px;
+    margin: 0 8px;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  #submit-btn {
+    background-color: #4CAF50;
+    color: white;
+  }
+  #skip-btn {
+    background-color: #f39c12;
+    color: white;
+  }
+  #exit-btn {
+    background-color: #e74c3c;
+    color: white;
+  }
+  #message {
+    font-weight: bold;
+    margin: 15px 0;
+    min-height: 30px;
+  }
+  #answer-display {
+    margin-top: 15px;
+    font-style: italic;
+    color: #555;
+  }
+</style>
+</head>
+<body>
+
+<div id="game-box">
+  <div id="emoji-clue">🍟🍔</div>
+  <input type="text" id="input-answer" placeholder="Type your answer here" autocomplete="off" />
+  <div>
+    <button id="submit-btn">Submit</button>
+    <button id="skip-btn">Skip</button>
+    <button id="exit-btn">Exit</button>
+  </div>
+  <div id="message"></div>
+  <div id="answer-display"></div>
+</div>
+
+<script>
+  const puzzles = [
+    { clue: '🍟🍔', answer: 'mcdonalds' },
+    { clue: '🍎📱', answer: 'apple' },
+    { clue: '🏎️🏁', answer: 'ferrari' },
+    { clue: '🦁👑', answer: 'disney' },
+    { clue: '🎮🔴', answer: 'nintendo' },
+    { clue: '🚀🐦', answer: 'twitter' },
+    { clue: '🍩☕', answer: 'dunkin' },
+    { clue: '🦊📱', answer: 'mozilla' },
+    { clue: '🎥🎬', answer: 'netflix' },
+    { clue: '🐝🍯', answer: 'honey' },
+    { clue: '📚🐍', answer: 'python' },
+    { clue: '📷🍏', answer: 'canon' },
+    { clue: '🎧🎤', answer: 'spotify' },
+    { clue: '🕹️👾', answer: 'arcade' },
+    { clue: '🚗🅿️', answer: 'parking' },
+    { clue: '🍕👽', answer: 'pizza hut' },
+    { clue: '👟🐬', answer: 'nike' },
+    { clue: '🍫🐻', answer: 'haribo' },
+    { clue: '🏢💻', answer: 'microsoft' },
+    { clue: '📦🚚', answer: 'fedex' },
+    { clue: '⚡️🔌', answer: 'tesla' },
+    { clue: '🧸🔤', answer: 'lego' },
+    { clue: '🍔🍟🍕', answer: 'fast food' }
+  ];
+
+  const messages = [
+    "Awesome! You got it!",
+    "Great job! Keep it up!",
+    "Correct! You're doing amazing!",
+    "Well done! Let's go to the next!",
+    "Nice! You nailed it!",
+    "Perfect! Onward we go!",
+  ];
+
+  let currentIndex = 0;
+
+  const clueElem = document.getElementById('emoji-clue');
+  const inputElem = document.getElementById('input-answer');
+  const messageElem = document.getElementById('message');
+  const answerDisplay = document.getElementById('answer-display');
+  const submitBtn = document.getElementById('submit-btn');
+  const skipBtn = document.getElementById('skip-btn');
+  const exitBtn = document.getElementById('exit-btn');
+
+  function loadPuzzle() {
+    messageElem.textContent = '';
+    answerDisplay.textContent = '';
+    inputElem.value = '';
+    inputElem.focus();
+    clueElem.textContent = puzzles[currentIndex].clue;
+  }
+
+  function showMessage(msg) {
+    messageElem.textContent = msg;
+  }
+
+  function nextPuzzle() {
+    currentIndex++;
+    if (currentIndex >= puzzles.length) {
+      clueElem.textContent = '🎉 All puzzles completed! 🎉';
+      inputElem.style.display = 'none';
+      submitBtn.style.display = 'none';
+      skipBtn.style.display = 'none';
+      messageElem.textContent = 'Congrats! You finished all the puzzles.';
+      answerDisplay.textContent = '';
+      return false;
+    }
+    loadPuzzle();
+    return true;
+  }
+
+  submitBtn.onclick = () => {
+    const userAnswer = inputElem.value.trim().toLowerCase();
+    if (!userAnswer) {
+      showMessage("Please enter an answer!");
+      return;
+    }
+    const correctAnswer = puzzles[currentIndex].answer.toLowerCase();
+    if (userAnswer === correctAnswer) {
+      const randMsg = messages[Math.floor(Math.random() * messages.length)];
+      showMessage(randMsg);
+      answerDisplay.textContent = '';
+      setTimeout(() => {
+        if (nextPuzzle()) {
+          showMessage('');
+        }
+      }, 1500);
+    } else {
+      showMessage("Oops! Try again or click Skip.");
+    }
+  };
+
+  skipBtn.onclick = () => {
+    answerDisplay.textContent = `The correct answer was: "${puzzles[currentIndex].answer}"`;
+    showMessage("Skipping to next puzzle...");
+    setTimeout(() => {
+      if (nextPuzzle()) {
+        showMessage('');
+      }
+    }, 2000);
+  };
+
+  exitBtn.onclick = () => {
+    if (confirm("Are you sure you want to exit the game?")) {
+      window.location.href = 'games.html';  // or your exit URL
+    }
+  };
+
+  loadPuzzle();
+</script>
+
+</body>
+</html>

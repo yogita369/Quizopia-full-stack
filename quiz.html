@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Quizopia Quiz</title>
+  <link rel="stylesheet" href="quiz.css">
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<link href="https://fonts.googleapis.com/css2?family=Playwrite+GB+S:ital,wght@0,100..400;1,100..400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+ <div id="start-popup">
+    <div class="popup-content">
+      <h2 id="popup-title">Quiz Title</h2>
+      <p>Are you ready to start the quiz?</p>
+      <button id="start-btn">Start Quiz</button>
+    </div>
+  </div>
+  <div id="result-popup">
+  <div class="popup-content">
+    <h2>Congratulations!</h2>
+    <p id="result-text"></p>
+    <button onclick= "window.location.href='english.html'" >Exit</button>
+  </div>
+</div>
+
+  <div id="quiz-header">
+    <h2 id="quiz-title">Quiz Title</h2>
+    <div id="timer">00:00</div>
+    <div id="question-counter">Question 1 of 10</div>
+  </div>
+
+  <div id="quiz-container">
+    <h3 id="question-text">Question text will appear here</h3>
+    <div id="options-container"></div>
+  </div>
+
+  <div id="button-bar">
+    <button id="prev-btn">Back</button>
+    <button id="next-btn">Next</button>
+    <button id="submit-btn" style="display: none;">Submit Quiz</button>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const subjectId = urlParams.get("subject_id");
+      const classId = urlParams.get("class_id");
+      const chapterId = urlParams.get("chapter_id");
+      const topicId = urlParams.get("topic_id");
+
+      let questions = [];
+      let currentIndex = 0;
+      let timerInterval;
+
+      // Build quiz URL
+      let quizUrl = `api/get_quizzes.php?class_id=${classId}&subject_id=${subjectId}`;
+      if (topicId) {
+        quizUrl += `&topic_id=${topicId}`;
+      } else if (chapterId) {
+        quizUrl += `&chapter_id=${chapterId}`;
+      }
+
+      fetch(quizUrl)
+        .then(res => res.json())
+        .then(data => {
+          if (data.length === 0) {
+            alert("No quizzes found for this selection.");
+            return;
+          }
+          const quiz = data[0];
+          document.getElementById("quiz-title").textContent = quiz.title;
+          document.getElementById("popup-title").textContent = quiz.title;
+          return fetch(`api/get_quiz_questions.php?quiz_id=${quiz.id}`);
+        })
+        .then(res => res.json())
+        .then(data => {
+          questions = data;
+          if (questions.length === 0) {
+            alert("No questions found for this quiz.");
+            return;
+          }
+          document.getElementById("start-popup").style.display = "flex";
+        })
+        .catch(err => console.error("Error loading quiz:", err));
+
+      document.getElementById("start-btn").addEventListener("click", () => {
+        document.getElementById("start-popup").style.display = "none";
+        startTimer();
+        loadQuestion(currentIndex);
+      });
+
+      function loadQuestion(index) {
+        const q = questions[index];
+        if (!q) return;
+
+        document.getElementById("question-text").textContent = q.question_text;
+        document.getElementById("question-counter").textContent = `Question ${index + 1} of ${questions.length}`;
+
+        const optionsContainer = document.getElementById("options-container");
+        optionsContainer.innerHTML = "";
+
+        q.options.forEach(opt => {
+          const btn = document.createElement("button");
+          btn.textContent = opt.option_text;
+          btn.classList.add("option-btn");
+
+          btn.addEventListener("click", () => {
+            document.querySelectorAll(".option-btn").forEach(b => b.classList.remove("selected"));
+            btn.classList.add("selected");
+            q.selected = opt.option_text;
+          });
+          
+          optionsContainer.appendChild(btn);
+        });
+
+        if (index === questions.length - 1) {
+          document.getElementById("next-btn").style.display = "none";
+          document.getElementById("submit-btn").style.display = "inline-block";
+        } else {
+          document.getElementById("next-btn").style.display = "inline-block";
+          document.getElementById("submit-btn").style.display = "none";
+        }
+      }
+
+      function startTimer() {
+        let sec = 0;
+        timerInterval = setInterval(() => {
+          sec++;
+          const minutes = String(Math.floor(sec / 60)).padStart(2, '0');
+          const seconds = String(sec % 60).padStart(2, '0');
+          document.getElementById("timer").textContent = `${minutes}:${seconds}`;
+        }, 1000);
+      }
+
+      document.getElementById("next-btn").addEventListener("click", () => {
+        if (currentIndex < questions.length - 1) {
+          currentIndex++;
+          loadQuestion(currentIndex);
+        }
+      });
+
+      document.getElementById("prev-btn").addEventListener("click", () => {
+        if (currentIndex > 0) {
+          currentIndex--;
+          loadQuestion(currentIndex);
+        }
+      });
+
+      document.getElementById("submit-btn").addEventListener("click", () => {
+        clearInterval(timerInterval);
+        showResult();
+      });
+
+      function showResult() {
+        let score = 0;
+        questions.forEach(q => {
+          const correctOption = q.options.find(opt => opt.is_correct == 1);
+          if (q.selected && q.selected === correctOption.option_text) {
+            score++;
+          }
+        });
+
+        document.getElementById("result-text").textContent =
+          `You answered ${score} out of ${questions.length} questions correctly!`;
+        document.getElementById("result-popup").style.display = "flex";
+      }
+    });
+  </script>
+
+</body>
+</html>

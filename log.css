@@ -1,0 +1,228 @@
+*{
+    margin:0;
+    padding:0;
+}
+#nav{
+    width:100vw;
+    height: 15vh;
+    position: fixed;
+    justify-content: center;
+    z-index: 999;
+     flex-wrap: wrap;
+    background-color: azure;
+}
+.nav{
+    display: flex;
+    flex-wrap: wrap;
+     background-color: azure;
+    justify-content: center;
+    gap: 80px;
+}
+.navbar-collapse {
+  
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.nav-item{
+    width:130px;
+    height: auto;
+    display: flex;
+     background-color: azure;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    p{
+        font-size:20px;
+    }
+    img{
+        width: 35px;
+    }
+}
+@keyframes glowEffect {
+  0% {
+    box-shadow: 0 0 0px transparent;
+   
+  }
+  50% {
+    box-shadow: 0 0 20px 8px rgba(255, 255, 0, 0.7);
+    background-color: #fff86a;
+  }
+  100% {
+    box-shadow: 0 0 0px transparent;
+   
+  }
+}
+#fakenav{
+  height: 15vh;
+   background-color: azure;
+}
+.rank-glow {
+  animation: glowEffect 6s ease-in-out infinite;
+  animation-delay: 30s;
+}
+
+
+
+
+/*------------------------------ calender--------------- */
+
+.dropdown-item {
+  text-decoration: none;
+  color: inherit; /* or whatever color you prefer */
+}
+
+.streak {
+  text-decoration: none;
+  color: inherit;
+}
+a {
+  text-decoration: none;
+}
+
+.dropdown-item {
+  text-decoration: none;
+  color: inherit; /* or whatever color you prefer */
+}
+
+.streak {
+  text-decoration: none;
+  color: inherit;
+}
+#calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  font-size: 14px;
+  padding: 5px;
+}
+
+#calendar div {
+  aspect-ratio: 1/1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #dee2e6;
+  border-radius: 6px;
+  transition: 0.2s ease;
+}
+
+#calendar div:hover {
+  background-color: #f1f1f1;
+  cursor: pointer;
+}
+
+#calendar .text-secondary {
+  background-color: transparent !important;
+  border: none !important;
+  font-weight: bold;
+  color: #6c757d;
+  cursor: default;
+}
+
+#calendar .bg-success {
+  background-color: #28a745 !important;
+  color: white;
+}
+#calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  font-size: 14px;
+  padding: 5px;
+}
+
+#calendar div {
+  aspect-ratio: 1/1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #dee2e6;
+  border-radius: 6px;
+  transition: 0.2s ease;
+}
+
+#calendar div:hover {
+  background-color: #f1f1f1;
+  cursor: pointer;
+}
+
+#calendar .text-secondary {
+  background-color: transparent !important;
+  border: none !important;
+  font-weight: bold;
+  color: #6c757d;
+  cursor: default;
+}
+
+#calendar .bg-success {
+  background-color: #28a745 !important;
+  color: white;
+}
+#login_page {
+  width: 100vw;
+  height: auto;
+  display: flex;
+  background-color: azure;
+  align-items: center;
+  justify-content: center;
+}
+
+.container {
+  width: 50vw;
+  height: 150vh;
+  background-image: url("assets/login.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size:contain;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-box {
+ 
+  padding: 30px;
+  border-radius: 20px;
+ 
+  text-align: center;
+  width: 80%;
+  max-width: 400px;
+}
+
+.login-box h2 {
+  margin-bottom: 20px;
+  font-family: "Poppins", sans-serif;
+  color: #333;
+}
+
+.login-box input {
+  width: 90%;
+  padding: 12px 15px;
+  margin: 10px 0;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.btn {
+  padding: 12px 20px;
+  margin: 10px 5px;
+  background-color: #4caf50;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.btn.secondary {
+  
+  color: #333;
+}
+
+.btn:hover {
+  opacity: 0.9;
+}
+

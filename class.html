@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QUIZOPIA - homepage</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
+    <link rel="stylesheet" href="class.css"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<link href="https://fonts.googleapis.com/css2?family=Playwrite+GB+S:ital,wght@0,100..400;1,100..400&display=swap" rel="stylesheet">
+</head>
+<body>
+ <style>
+   /* nav */
+ /* Tablet responsiveness */
+@media (max-width: 1024px) {
+  .nav {
+    gap: 20px;
+  }
+  .nav-item img {
+    width: 40px;
+  }
+  .nav-item p {
+    font-size: 14px;
+  }
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .nav {
+    flex-direction: column;
+    gap: 15px;
+    align-items: flex-start;
+  }
+  .nav-item {
+    flex-direction: row;
+    gap: 10px;
+  }
+  .nav-item img {
+    width: 30px;
+  }
+  .nav-item p {
+    font-size: 14px;
+    margin: 0;
+  }
+  .logo {
+    height: 60px;
+    width: 60px;
+  }
+  .logo img {
+    height: 60px;
+    width: 60px;
+  }
+}
+.logo{
+  height:100px;
+    width: 100px;
+    img{
+    height:100px;
+    width: 100px;
+
+    }
+}
+  </style>
+
+  <div id="nav">
+    <nav id="nav" class="navbar navbar-expand-lg navbar-light">
+  <div class="container-fluid">
+    <!-- Logo on the left -->
+    <a class="navbar-brand logo" href="#">
+      <img src="assets/Quizopia2.png" />
+    </a>
+
+    <!-- Hamburger on the right -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown"
+      aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Collapsible nav items -->
+    <div class="collapse navbar-collapse justify-content-center" id="navbarNavDropdown">
+      <ul class="nav">
+        <li class="nav-item">
+          <a class="nav-link active" href="index.html"><img src="assets/navbar/home-svgrepo-com.svg" /></a>
+          <p>Home</p>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" href="log.html"><img src="assets/navbar/login-svgrepo-com.svg" /></a>
+          <p>Log-in</p>
+        </li>
+        <li class="nav-item rank-glow">
+          <a class="nav-link active" href="#"><img src="assets/navbar/podium-3-winners-svgrepo-com.svg" /></a>
+          <p>Top Ranker</p>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" href="games/games.html"><img src="assets/navbar/joystick-controller-play-games-svgrepo-com.svg" /></a>
+          <p>Games</p>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" href="about.html"><img src="assets/navbar/about-svgrepo-com (1).svg" /></a>
+          <p>About us</p>
+        </li>
+
+        <!-- Streak Dropdown -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="attendanceDropdown" role="button"
+            data-bs-toggle="dropdown" aria-expanded="false">
+            <img src="assets/navbar/fire-svgrepo-com.svg" />
+            <p>Streak</p>
+          </a>
+          <div class="dropdown-menu p-3" aria-labelledby="attendanceDropdown" style="min-width: 300px;">
+            <div id="calendar" style="width: 100%;"></div>
+            <hr>
+            <div>
+              <strong>Last Attendance:</strong> <span id="lastMarked">None</span><br>
+              <strong>Current Streak:</strong> <span id="streakCount">0</span>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+</nav>
+
+    </div>
+    <div id="fakenav"></div>
+
+ 
+<div id="page1">
+  <div id="classes">
+  <a id="class-1" class="class-link"><div class="class">5</div></a>
+<a id="class-2" class="class-link"><div class="class">6</div></a>
+<a id="class-3" class="class-link"><div class="class">7</div></a>
+<a id="class-4" class="class-link"><div class="class">8</div></a>
+<a id="class-5" class="class-link"><div class="class">9</div></a>
+<a id="class-6" class="class-link"><div class="class">10</div></a>
+
+    <div id="kid">
+    <img src="assets/person.png" alt="Kid holding sign">
+  </div>
+</div>
+  </div>
+
+<script>
+const subjectPages = {
+  1: "maths.html",
+  2: "english.html",
+  3: "science.html",
+  4: "history.html",
+  5: "aptitude.html",
+  6: "gk.html"
+};
+
+document.querySelectorAll(".class-link").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const classId = btn.id.split("-")[1];
+    const params = new URLSearchParams(window.location.search);
+    const subjectId = params.get("subject_id");
+
+    if (!subjectId) {
+      alert("Subject not selected!");
+      return;
+    }
+
+    const subjectPage = subjectPages[subjectId];
+    if (!subjectPage) {
+      alert("Subject page not found!");
+      return;
+    }
+
+    window.location.href = `${subjectPage}?class_id=${classId}&subject_id=${subjectId}`;
+  });
+});
+
+
+</script>
+
+
+
+
+
+
+
+ <script>
+  function showSignUp() {
+  document.getElementById("login-form").style.display = "none";
+  document.getElementById("signup-form").style.display = "block";
+  document.getElementById("form-title").innerText = "Sign Up";
+}
+
+function showLogin() {
+  document.getElementById("signup-form").style.display = "none";
+  document.getElementById("login-form").style.display = "block";
+  document.getElementById("form-title").innerText = "Login";
+}
+
+ </script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <footer></footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  const calendarDiv = document.getElementById('calendar');
+const lastMarkedSpan = document.getElementById('lastMarked');
+const streakCountSpan = document.getElementById('streakCount');
+
+const today = new Date();
+const yyyy = today.getFullYear();
+const mm = today.getMonth(); // 0-indexed
+const dd = today.getDate();
+
+let attendance = JSON.parse(localStorage.getItem('attendance') || '{}');
+
+function formatDate(date) {
+  const year = date.getUTCFullYear();
+  const month = String(date.getUTCMonth() + 1).padStart(2, '0');
+  const day = String(date.getUTCDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+function generateCalendar() {
+  calendarDiv.innerHTML = '';
+
+  const startOfMonth = new Date(yyyy, mm, 1);
+  const endOfMonth = new Date(yyyy, mm + 1, 0);
+  const startDay = startOfMonth.getDay(); // 0 = Sunday
+  const totalDays = endOfMonth.getDate();
+
+  // Weekday labels
+  const weekdays = ['S','M','T','W','T','F','S'];
+  weekdays.forEach(day => {
+    const d = document.createElement('div');
+    d.innerHTML = `<strong>${day}</strong>`;
+    d.className = "text-center text-secondary";
+    calendarDiv.appendChild(d);
+  });
+
+  // Padding empty cells
+  for (let i = 0; i < startDay; i++) {
+    const empty = document.createElement('div');
+    calendarDiv.appendChild(empty);
+  }
+
+  // Days of the month
+  for (let i = 1; i <= totalDays; i++) {
+    const dateObj = new Date(yyyy, mm, i);
+    const key = formatDate(dateObj);
+
+    const day = document.createElement('div');
+    day.className = 'text-center p-1 border rounded';
+    day.style.cursor = 'pointer';
+    day.innerText = i;
+
+    // Highlight today
+    if (i === dd) {
+      day.classList.add('today');
+    }
+
+    // Marked attendance days
+    if (attendance[key]) {
+      day.classList.add('bg-success', 'text-white');
+    }
+
+    // Toggle attendance on click
+    day.addEventListener('click', () => {
+      if (attendance[key]) {
+        delete attendance[key];
+      } else {
+        attendance[key] = true;
+      }
+      localStorage.setItem('attendance', JSON.stringify(attendance));
+      generateCalendar();
+    });
+
+    calendarDiv.appendChild(day);
+  }
+
+  updateStats();
+}
+
+function updateStats() {
+  const dates = Object.keys(attendance).sort();
+
+  if (dates.length > 0) {
+    lastMarkedSpan.innerText = dates[dates.length - 1];
+  } else {
+    lastMarkedSpan.innerText = 'None';
+  }
+
+  // Calculate consecutive streak backward from today
+  let streak = 0;
+  let dayCheck = new Date();
+
+  while (true) {
+    const key = formatDate(dayCheck);
+    // console.log('Checking', key, 'marked?', attendance[key]);
+    if (attendance[key]) {
+      streak++;
+      dayCheck.setDate(dayCheck.getDate() - 1);
+    } else {
+      break;
+    }
+  }
+
+  streakCountSpan.innerText = streak;
+  // console.log('Current streak:', streak);
+}
+
+generateCalendar();
+
+</script>
+
+</body>
+</html>

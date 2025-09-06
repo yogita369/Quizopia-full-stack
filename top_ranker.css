@@ -1,0 +1,247 @@
+*{
+    margin:0;
+    padding:0;
+}
+body,html{
+    width:100vw;
+    height:100vh;
+    background-color: azure;
+}
+#nav{
+    width:100vw;
+    height: 15vh;
+    position: fixed;
+    justify-content: center;
+    z-index: 999;
+     flex-wrap: wrap;
+     top:0;
+    background-color: azure
+}
+#fakenav{
+    width:100vw;
+    height: 25vh;
+}
+.nav{
+    display: flex;
+    flex-wrap: wrap;
+    background-color: azure;
+    justify-content: center;
+    gap: 80px;
+}
+.navbar-collapse {
+   background-color: azure;
+  
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.nav-item{
+    width:130px;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    p{
+        font-size:20px;
+    }
+    img{
+        width: 35px;
+    }
+}
+@keyframes glowEffect {
+  0% {
+    box-shadow: 0 0 0px transparent;
+   
+  }
+  50% {
+    box-shadow: 0 0 20px 8px rgba(255, 255, 0, 0.7);
+    background-color: #fff86a;
+  }
+  100% {
+    box-shadow: 0 0 0px transparent;
+   
+  }
+}
+
+.rank-glow {
+  animation: glowEffect 6s ease-in-out infinite;
+  animation-delay: 30s;
+}
+
+.logo{
+  height:100px;
+    width: 100px;
+    img{
+    height:100px;
+    width: 100px;
+
+    }
+}
+
+/*------------------------------ calender--------------- */
+
+.dropdown-item {
+  text-decoration: none;
+  color: inherit; /* or whatever color you prefer */
+}
+
+.streak {
+  text-decoration: none;
+  color: inherit;
+}
+a {
+  text-decoration: none;
+}
+
+.dropdown-item {
+  text-decoration: none;
+  color: inherit; /* or whatever color you prefer */
+}
+
+.streak {
+  text-decoration: none;
+  color: inherit;
+}
+#calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  font-size: 14px;
+  padding: 5px;
+}
+
+#calendar div {
+  aspect-ratio: 1/1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #dee2e6;
+  border-radius: 6px;
+  transition: 0.2s ease;
+}
+
+#calendar div:hover {
+  background-color: #f1f1f1;
+  cursor: pointer;
+}
+
+#calendar .text-secondary {
+  background-color: transparent !important;
+  border: none !important;
+  font-weight: bold;
+  color: #6c757d;
+  cursor: default;
+}
+
+#calendar .bg-success {
+  background-color: #28a745 !important;
+  color: white;
+}
+#calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  font-size: 14px;
+  padding: 5px;
+}
+
+#calendar div {
+  aspect-ratio: 1/1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #dee2e6;
+  border-radius: 6px;
+  transition: 0.2s ease;
+}
+
+#calendar div:hover {
+  background-color: #f1f1f1;
+  cursor: pointer;
+}
+
+#calendar .text-secondary {
+  background-color: transparent !important;
+  border: none !important;
+  font-weight: bold;
+  color: #6c757d;
+  cursor: default;
+}
+
+#calendar .bg-success {
+  background-color: #28a745 !important;
+  color: white;
+}
+
+
+
+
+    .container {
+      display: flex;
+      gap: 50px;
+      justify-content: center;
+    }
+
+    .card {
+      background-color: rgb(207, 233, 224);
+      border-radius: 10px;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      width: 500px;
+      height:500px;
+       border: 3px solid rgba(14, 27, 14, 0.219);
+  box-shadow: 10px 10px rgba(14, 27, 14, 0.275);
+    }
+    #wish {
+  width: 100vw;
+  height: 15vh;
+  font-weight: bold;
+  font-size: 30px;
+  color: #333;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+    .image-container {
+      width: 250px;
+      height: 250px;
+
+      border-radius: 50%;
+      background-size: cover;
+      background-position: center;
+      margin-right: 20px;
+      flex-shrink: 0;
+    }
+
+    .details {
+        margin-top: 50px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rank {
+      font-weight: bold;
+      font-size: 30px;
+      color: #333;
+    }
+
+    .username {
+      font-size: 21px;
+      color: #555;
+    }
+
+    .location {
+      font-size: 16px;
+      color: #777;
+    }
+
+    .score {
+      font-size: 16px;
+      font-weight: bold;
+      color: #222;
+    }

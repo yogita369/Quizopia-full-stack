@@ -1,0 +1,259 @@
+*{
+    margin:0;
+    padding:0;
+}
+body,html{
+    width:100vw;
+    height:100vh;
+}
+#nav{
+    width:100vw;
+    height: 15vh;
+    position: fixed;
+    justify-content: center;
+    z-index: 999;
+    top: 0;
+    flex-wrap: wrap;
+    background-color: azure
+}
+#fakenav{
+    width:100vw;
+    height: 15vh;
+}
+.nav{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 80px;
+}
+.navbar-collapse {
+ 
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.nav-item{
+    width:130px;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    p{
+        font-size:20px;
+    }
+    img{
+        width: 35px;
+    }
+}
+.nav-item:hover{
+  border-radius: 50%;
+  background-color: rgba(208, 227, 208, 0.425);
+}
+
+
+@keyframes glowEffect {
+  0% {
+    box-shadow: 0 0 0px transparent;
+   
+  }
+  50% {
+    box-shadow: 0 0 20px 8px rgba(255, 255, 0, 0.7);
+    background-color: #fff86a;
+  }
+  100% {
+    box-shadow: 0 0 0px transparent;
+   
+  }
+}
+
+.rank-glow {
+  animation: glowEffect 6s ease-in-out infinite;
+  animation-delay: 30s;
+}
+
+.logo{
+  height:100px;
+    width: 100px;
+    img{
+    height:100px;
+    width: 100px;
+
+    }
+}
+
+/*------------------------------ calender--------------- */
+
+
+
+a {
+  text-decoration: none;
+}
+
+.dropdown-item {
+  text-decoration: none;
+  color: inherit; /* or whatever color you prefer */
+}
+
+.streak {
+  text-decoration: none;
+  color: inherit;
+}
+#calendar {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      font-size: 14px;
+      padding: 5px;
+    }
+
+    #calendar div {
+      aspect-ratio: 1/1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #dee2e6;
+      border-radius: 6px;
+      transition: 0.2s ease;
+      cursor: pointer;
+    }
+
+    #calendar .header {
+      background-color: #f8f9fa;
+      font-weight: bold;
+      cursor: default;
+    }
+
+    #calendar .marked {
+      background-color: #28a745 !important;
+      color: #fff;
+    }
+
+/*-------------- english body---------------- */
+/* General reset for all images */
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Page 1 styles */
+#page1 {
+  width: 100vw;
+  height: 40vh;
+  background-color: azure;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 20px;
+}
+
+#page1 p {
+  font-size: 50px;
+  font-weight: bolder;
+  color: rgba(14, 27, 14, 0.8);
+}
+
+/* English Image */
+.english {
+  width: 500px;
+  height: auto;
+}
+
+/* Dashboard card */
+#dashboard {
+  height: 280px;
+  width: 320px;
+  margin-left: 750px;
+  border-radius: 40px;
+  background-color: rgba(208, 227, 208, 0.425);
+  border: 3px solid rgba(14, 27, 14, 0.406);
+}
+
+#dashboard img {
+  width: 100%;
+  height: 200px;
+  border-radius: 40px 40px 0 0;
+}
+
+#dashboard p {
+  font-size: 25px;
+  color: rgba(14, 27, 14, 0.659);
+  text-align: center;
+  margin: 10px 0;
+}
+
+/* Page 2 styles */
+#page2 {
+  width: 100vw;
+  background-color: azure;
+}
+
+#page2 p {
+  font-size: 25px;
+  font-weight: 700;
+  padding-top: 20px;
+  color: rgba(14, 27, 14, 0.8);
+}
+
+
+#head {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+}
+
+.svg {
+  border-radius: 50%;
+  height: 60px;
+  width: 60px;
+  margin: 0 10px 0 45px;
+}
+
+.card-row {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 20px;
+  padding: 20px;
+}
+/* Styling cards */
+.card {
+  flex: 0 0 auto;
+    width:250px;
+    margin-left:40px;
+  height: 350px;
+  border-radius: 20px;
+  border: 3px solid rgba(14, 27, 14, 0.406);
+  box-shadow: 10px 10px rgba(14, 27, 14, 0.275);
+  
+}
+/* to scroll card */
+.card-row::-webkit-scrollbar {
+  display: none;
+}
+.card-row {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.card h3 {
+  padding: 10px 0 0 5px;
+  font-size: 22px;
+  width: 200px;          
+  word-wrap: break-word;  
+  overflow-wrap: break-word; 
+  white-space: normal;    
+ 
+  padding: 10px;
+  margin: 5px;
+  color: rgba(14, 27, 14, 0.659);
+}
+
+.card img {
+  width: 100%;
+  height: 220px;
+  border-radius: 20px 20px 0 0;
+}
+
+
